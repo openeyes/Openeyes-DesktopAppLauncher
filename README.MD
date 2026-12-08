@@ -49,12 +49,12 @@ This prompt is controlled by the Chrome/Edge `AutoLaunchProtocolsFromOrigins` po
 
 See the below articles for how to control this policy. This is most likely going to need to be setup by your IT team as a group policy:
 
-###Edge
+### Edge
 
 - [Policy reference](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/autolaunchprotocolsfromorigins)
 - [How to configure Edge with Group Policy](https://learn.microsoft.com/en-us/deployedge/configure-microsoft-edge)
 
-###Chrome
+### Chrome
 
 - [Policy reference](https://chromeenterprise.google/policies/#AutoLaunchProtocolsFromOrigins)
 - [How to set Chrome policies on managed PCs](https://support.google.com/chrome/a/answer/187202?hl=en)
