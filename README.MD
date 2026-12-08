@@ -45,36 +45,46 @@ PREVENTING THE CHROME PROMPT
 
 Chrome will prompt the user to allow oelauncher.cmd to launch, with a checkbox to always allow for links of this type. Usually, if the user ticks the box and presses 'Allow' then they should not be asked again. However, it is possible to prevent this box from ever showing...
 
-This prompt is controlled by the chrome preferences file at %localappdata%\Google\Chrome\User Data\Default`
+This prompt is controlled by the Chrome/Edge `AutoLaunchProtocolsFromOrigins` policy.
 
-In the section `"protocol_handler": {"excluded_schemes"}` key
+See the below articles for how to control this policy. This is most likely going to need to be setup by your IT team as a group policy:
 
-Setting the value for `oelauncher` to `false` will prevent the prompt from showing. e.g:
+###Edge
 
+- [Policy reference](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/autolaunchprotocolsfromorigins)
+- [How to configure Edge with Group Policy](https://learn.microsoft.com/en-us/deployedge/configure-microsoft-edge)
+
+###Chrome
+
+- [Policy reference](https://chromeenterprise.google/policies/#AutoLaunchProtocolsFromOrigins)
+- [How to set Chrome policies on managed PCs](https://support.google.com/chrome/a/answer/187202?hl=en)
+
+The protocol to allow is `oelauncher`. You can allow from all websites (using `*`), or only from your openeyes website (as https://my.oe.url). E.g.
+
+```json
+[
+  {
+    "allowed_origins": [
+      "my.oe.url",                      <-----
+      "http://staging.my.oe.url:8081"   <-----
+    ],
+    "protocol": "oelauncher"            <-----
+  },
+  {
+    "allowed_origins": [
+      "https://example.com",
+      "https://.mail.example.com"
+    ],
+    "protocol": "msteams"
+  },
+  {
+    "allowed_origins": [
+      "*"
+    ],
+    "protocol": "msoutlook"
+  }
+]
 ```
-"protocol_handler":{"excluded_schemes":{
-	"afp":true,
-	"data":true,
-	"disk":true,
-	"disks":true,
-	"file":true,
-	"hcp":true,
-	"javascript":true,
-	"mailto":false,
-	"ms-help":true,
-	"news":false,
-	"nntp":true,
-***-->  "oelauncher":false,  <--***
-	"shell":true,
-	"snews":false,
-	"vbscript":true,
-	"view-source":true,
-	"vnd":{"ms":{"radio":true}}
-	}
-}
-```
-
-It should also be possible to set this key via group policy or other centralised methods. This google article may provie some help: https://support.google.com/chrome/a/answer/187948?hl=en
 
 ## Chome 77+
 In Chrome 77, google made a change that forces the prompt for external applications to always show, which can be quite annoying. To restore the option for users to choose to 'always use this':
@@ -83,8 +93,3 @@ In Chrome 77, google made a change that forces the prompt for external applicati
 * The "always use this" check box should now be available in the prompt.
 
 NOTE: This regisrty key can also be set via group policy
-
-FUTURE DIRECTION
-================
-It is intended in the future to replace this utility with a more sophisticated .NET application that will have a proper installer and allow configurations of Apps and paths via a GUI. However, this of course requires help from the Open Source community to dontae the necessary skills and time. There is currently no active work on this utility
-
